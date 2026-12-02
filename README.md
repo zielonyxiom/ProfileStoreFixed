@@ -1,31 +1,80 @@
-# MAD STUDIO - ProfileStore
+```text
+>>> import ProfileStore
+>>> help(ProfileStore)
+Help on fork ProfileStoreFixed:
+```
 
-ProfileStore is a Roblox DataStore wrapper that streamlines auto-saving, session locking and a few other features for the game developer. ProfileStore's source code runs on a single ModuleScript.
+# ProfileStoreFixed
 
-If you want to save time writing code for player data caching or want to prevent item "duping" in a game with trading - this can be a helpful resource!
+**ProfileStore** is a Roblox DataStore wrapper for saving player data. It caches a player's data on one server, auto-saves it, and uses session locking so two servers cannot load the same profile at once, which prevents item duplication in games with trading. This repository is a fork of [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) by loleris (MAD STUDIO), copied at version 1.0.3, with no changes of its own <sup>[1]</sup>.
 
-💲💲💲 *Consider [donating R$ to the creator of ProfileStore (Click here)](https://www.roblox.com/games/103946622805308/MAD-STUDIO-Open-Source-Donations) if you find this resource helpful!*
+| | |
+| --- | --- |
+| **Original author** | loleris, MAD STUDIO |
+| **Upstream** | [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) |
+| **Written in** | Luau, one ModuleScript |
+| **Runs on** | Roblox server only |
+| **Version** | 1.0.3 (Wally: `lm-loleris/profilestore`) |
+| **License** | Apache 2.0 |
 
-## How does it work?
+```text
+Contents
+  1  Install    2  Usage    3  API    4  Limits    5  References
+```
 
-ProfileStore loads and caches data from a DataStore key on a single Roblox game server and prevents other game servers from accessing this data too soon by establishing a session lock and handling session lock conflicts between servers swiftly all while not using too many DataStore and MessagingService API calls.
+## 1  Install
 
-Data units saved by ProfileStore are called **"profiles"** which can be accessed in-game by starting a **"session"**. During an active session you gain access to a table ([`Profile.Data`](/ProfileStore/api/#data)) which will either be saved to the DataStore on the next auto-save or when you manually end the session.
+- **Roblox library:** [ProfileStore model](https://create.roblox.com/store/asset/109379033046155/ProfileStore), placed in `ServerScriptService`.
+- **Wally:** `ProfileStore = "lm-loleris/profilestore@1.0.3"`
+- **Rojo:** copy `ProfileStore.luau` into your project.
 
-ProfileStore is primarily **player-data-oriented** and, by design, tweaked for a common use case where each game player would have a single profile dedicated to storing their game progress. Session locking addresses the issue of data access from more than one game server (which can cause item "dupes" in games with trading) by keeping track of which game server is currently caching data and gracefully switches ownership from one server to the other without failing new session requests. ProfileStore can still be used for non-player data storage, although ProfileStore's session locking is not ideal for quick writing from several game servers.
+## 2  Usage
 
-ProfileStore's module functions try to resemble the Roblox API for a sense of familiarity to Roblox developers. Methods with the `Async` keyword yield until a result is ready (e.g. `:StartSessionAsync()`), while others do not.
+```luau
+local ProfileStore = require(game.ServerScriptService.ProfileStore)
 
-**ProfileStore is not designed (and never will be) for in-game leaderboards or any kind of global state.**
+local PlayerStore = ProfileStore.New("PlayerStore", { Cash = 0, Items = {} })
 
----
+game.Players.PlayerAdded:Connect(function(player)
+	local profile = PlayerStore:StartSessionAsync(`{player.UserId}`, {
+		Cancel = function() return player.Parent ~= game.Players end,
+	})
+	if profile == nil then
+		player:Kick("Data failed to load")
+		return
+	end
+	profile:AddUserId(player.UserId)
+	profile:Reconcile()
+	profile.OnSessionEnd:Connect(function() player:Kick("Data session ended") end)
+end)
+```
 
-*Developed by [loleris](https://x.com/lolerismad)*
+Change `profile.Data`, and it is saved on the next auto-save and when `profile:EndSession()` is called. The full version of this example, with player-leave handling, is in the [tutorial](docs/tutorial/index.md).
 
-***See documentation:***
-**[ProfileStore wiki](https://madstudioroblox.github.io/ProfileStore/)**
+## 3  API
 
-***Get it now on:***
-[Roblox library](https://create.roblox.com/store/asset/109379033046155/ProfileStore)
+| Call | Purpose |
+| --- | --- |
+| `ProfileStore.New(name, template)` | Create a store |
+| `store:StartSessionAsync(key, params)` | Load a profile and lock it to this server |
+| `store:GetAsync(key, version)` | Read a profile without a session |
+| `store:MessageAsync(key, message)` | Send a message to a profile's active session |
+| `store:VersionQuery(key, ...)` | List older saved versions |
+| `store:RemoveAsync(key)` | Delete a profile |
+| `profile:EndSession()` | Save and release the lock |
+| `profile:Reconcile()` | Fill missing fields from the template |
 
-If you need help integrating ProfileStore into your project, [join the discussion on the Roblox forums (Click here)](https://devforum.roblox.com/t/profilestore/3190543).
+Full reference: [docs/api.md](docs/api.md).
+
+## 4  Limits
+
+ProfileStore is built for per-player data. It is not meant for leaderboards, global state, or frequent writes to one key from many servers.
+
+## 5  References
+
+<sub>
+
+1. **^** [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore). Original project and issues.
+2. **^** [ProfileStore documentation](https://madstudioroblox.github.io/ProfileStore/).
+
+</sub>
