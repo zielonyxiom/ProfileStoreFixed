@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="310" viewBox="0 0 1280 310" role="img" aria-label="PROFILESTORE: Roblox DataStore wrapper for player data, with auto-save and session locking.">
+<title>PROFILESTORE: Roblox DataStore wrapper for player data, with auto-save and session locking.</title>
+<rect width="1280" height="310" fill="#000000"/>
+<g font-family="Consolas, 'Lucida Console', 'Courier New', monospace">
+<text x="28" y="34" fill="#33ff33" font-size="16" xml:space="preserve">C:\Users\zielonyxiom&gt; cd ProfileStoreFixed</text>
+<text x="28" y="56" fill="#33ff33" font-size="16" xml:space="preserve">C:\Users\zielonyxiom\ProfileStoreFixed&gt; type fork.txt</text>
+<text x="28" y="78" fill="#33ff33" font-size="16" xml:space="preserve"></text>
+<text x="28" y="100" fill="#33ff33" font-size="16" xml:space="preserve">PROFILESTORE</text>
+<text x="28" y="122" fill="#33ff33" font-size="16" xml:space="preserve"></text>
+<text x="28" y="144" fill="#33ff33" font-size="16" xml:space="preserve">  Roblox DataStore wrapper for player data, with</text>
+<text x="28" y="166" fill="#33ff33" font-size="16" xml:space="preserve">  auto-save and session locking.</text>
+<text x="28" y="188" fill="#33ff33" font-size="16" xml:space="preserve"></text>
+<text x="28" y="210" fill="#1a9c1a" font-size="16" xml:space="preserve">  fork of MadStudioRoblox/ProfileStore by loleris</text>
+<text x="28" y="232" fill="#1a9c1a" font-size="16" xml:space="preserve">  copied at 1.0.3, no changes of its own</text>
+<text x="28" y="254" fill="#33ff33" font-size="16" xml:space="preserve"></text>
+<text x="28" y="276" fill="#33ff33" font-size="16" xml:space="preserve">C:\Users\zielonyxiom\ProfileStoreFixed&gt; █</text>
+<text x="760" y="34" fill="#33ff33" font-size="16" xml:space="preserve">+--------------------------------------------+</text>
+<text x="760" y="56" fill="#33ff33" font-size="16" xml:space="preserve">|             profilestorefixed              |</text>
+<text x="760" y="78" fill="#33ff33" font-size="16" xml:space="preserve">+--------------------------------------------+</text>
+<text x="760" y="100" fill="#33ff33" font-size="16" xml:space="preserve">| upstream    MadStudioRoblox/ProfileStore   |</text>
+<text x="760" y="122" fill="#33ff33" font-size="16" xml:space="preserve">| written in  Luau                           |</text>
+<text x="760" y="144" fill="#33ff33" font-size="16" xml:space="preserve">| runs on     Roblox server                  |</text>
+<text x="760" y="166" fill="#33ff33" font-size="16" xml:space="preserve">| license     Apache 2.0                     |</text>
+<text x="760" y="188" fill="#33ff33" font-size="16" xml:space="preserve">+--------------------------------------------+</text>
+</g>
+</svg>
