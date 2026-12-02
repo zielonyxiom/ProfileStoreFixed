@@ -1,21 +1,8 @@
-```text
->>> import ProfileStore
->>> help(ProfileStore)
-Help on fork ProfileStoreFixed:
-```
-
-# ProfileStoreFixed
+<p align="center">
+  <img src=".github/assets/banner.svg" width="100%" alt="ProfileStoreFixed terminal banner" />
+</p>
 
 **ProfileStore** is a Roblox DataStore wrapper for saving player data. It caches a player's data on one server, auto-saves it, and uses session locking so two servers cannot load the same profile at once, which prevents item duplication in games with trading. This repository is a fork of [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) by loleris (MAD STUDIO), copied at version 1.0.3, with no changes of its own <sup>[1]</sup>.
-
-| | |
-| --- | --- |
-| **Original author** | loleris, MAD STUDIO |
-| **Upstream** | [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) |
-| **Written in** | Luau, one ModuleScript |
-| **Runs on** | Roblox server only |
-| **Version** | 1.0.3 (Wally: `lm-loleris/profilestore`) |
-| **License** | Apache 2.0 |
 
 ```text
 Contents
